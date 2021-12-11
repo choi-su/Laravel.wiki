@@ -43,7 +43,7 @@
 오토로딩
 
 
-`composer require "monolog/monolog"`
+`require __DIR__ . '/vendor/autoload.php';`
 
 PSR-4 네임스페이스 규칙 👍 
 
