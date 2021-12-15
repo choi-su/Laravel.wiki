@@ -24,4 +24,25 @@ Composer에서는 Packagist 라는 패키지저장소를 운영하고 있습니�
 
 ![4](https://user-images.githubusercontent.com/78801479/146109792-355ac231-2be6-4297-8842-f9fa3ac886b1.png)
 
+### 실습
+
+***
+blog dir에서 `$ composer require monolog/monolog/` 커맨드 입력
+
+monolog.blade.php 파일 생성 후 경로지정
+
+![image](https://user-images.githubusercontent.com/78801479/146110824-da46f6b1-1348-49d1-a18f-abf34422ca3b.png)
+
+홈페이지를 새로고침 후
+
+![image](https://user-images.githubusercontent.com/78801479/146110989-9ae88d7e-2fea-4500-987c-282872cc967a.png)
+
+폴더를 보면 app.log가 생성되어있다
+
+![image](https://user-images.githubusercontent.com/78801479/146111038-c3b397ad-c4aa-48aa-9f50-69add96e3cd9.png)
+
+내부에 로그가 찍힌것을 확인 할 수 있습니다
+
+![image](https://user-images.githubusercontent.com/78801479/146111075-0f628fa8-0e21-4627-bb9c-56db2bf44439.png)
+
 참조 : https://packagist.org/
