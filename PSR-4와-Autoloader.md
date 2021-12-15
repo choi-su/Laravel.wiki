@@ -1,13 +1,38 @@
-### PSR-4 
+### PSR-4 와 Autoloader
 ***
 PHP 표준 권고(PSR)
 
 표준규격은 아래와 같다
 
-`\<NamespaceName>(\<SubNamespaceNames>)*\<ClassName>`
+Namespace `\<NamespaceName>(\<SubNamespaceNames>)*\<ClassName>` ;
 
-include 대신 use 를 사용하여 편의성이 올라간다.
+ex) Namespace `\App\Other\SecondClass` ;
 
+위의 규격을 준수하여 개발시 php5버전부터 차용된 spl_autoload 함수를 이용하여 경로설정을 쉽게할 수 있다. 컴포저는 자체적으로 /vendor/autoload.php 에서 기능을 제공한다.
+
+네임스페이스와 오토로더를 사용하지 않을경우 아래처럼 코드를 작성해야한다.
+```php
+#index.php
+include_once __DIR__"/app/FirstClass.php";
+include_once __DIR__"/app/other/SecondClass.php"; 
+include_once __DIR__"/app/other/OtherClass.php";
+
+$var = new FirstClass();
+$var-> CodeTest();
+```
+네임스페이스와 오토로더를 사용할 경우 아래처럼 작성가능하다
+```php
+#index.php
+require __DIR__"/vendor/autoload.php";
+
+use \App\FirstClass;
+use \App\Other\SecondClass;
+use \App\Other\OtherClass;
+
+$var = new FirstClass();
+$var-> CodeTest();
+```
+### PSR-4 적용
 ***
 `트리구조`
 ```
@@ -97,7 +122,7 @@ class OtherClass
 <?php
 require './vendor/autoload.php'; // 선언해 줌으로써 psr-4에 명시해줬던 네임스페이스를 자동으로 불러와준다 /app
 
-use App\FirstClass; //includ_once(G5PATH."/app/FirstClass.php") 와 같다
+use App\FirstClass; 
 use App\Other\SecondClass;
 use App\Other\OtherClass;
 
