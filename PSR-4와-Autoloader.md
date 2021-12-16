@@ -11,7 +11,7 @@ ex) `Namespace \App\Other` ;
 
 `use \App\Other\SecondClass` ;
 
-위의 규격을 준수하여 개발시 php5.10 버전부터 내장된 spl_autoload_register() 함수를 이용하여 경로설정을 쉽게할 수 있다. 
+위의 규격을 준수하여 개발시 php5 버전부터 내장된 spl_autoload_register() 함수를 이용하여 경로설정을 쉽게할 수 있다. 
 
 하지만 spl_autoload_register()를 호출하여 일일이 등록해야 하지만, 컴포저는 자체적으로 /vendor/autoload.php 에서 기능을 제공한다.
 
