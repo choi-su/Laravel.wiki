@@ -1,16 +1,22 @@
 ### PSR-4 와 Autoloader
 ***
+### 개요
 PHP 표준 권고(PSR)
 
-표준규격은 아래와 같다
+정규화 된 클래스 이름의 형식은 아래와 같다.
 
-Namespace `\<NamespaceName>(\<SubNamespaceNames>)*\<ClassName>` ;
+`\<NamespaceName>(\<SubNamespaceNames>)*\<ClassName>` ;
 
-ex) Namespace `\App\Other\SecondClass` ;
+ex) `Namespace \App\Other` ;
 
-위의 규격을 준수하여 개발시 php5버전부터 차용된 spl_autoload 함수를 이용하여 경로설정을 쉽게할 수 있다. 컴포저는 자체적으로 /vendor/autoload.php 에서 기능을 제공한다.
+`use \App\Other\SecondClass` ;
+
+위의 규격을 준수하여 개발시 php5.10 버전부터 내장된 spl_autoload_register() 함수를 이용하여 경로설정을 쉽게할 수 있다. 
+
+하지만 spl_autoload_register()를 호출하여 일일이 등록해야 하지만, 컴포저는 자체적으로 /vendor/autoload.php 에서 기능을 제공한다.
 
 네임스페이스와 오토로더를 사용하지 않을경우 아래처럼 코드를 작성해야한다.
+
 ```php
 #index.php
 include_once __DIR__"/app/FirstClass.php";
