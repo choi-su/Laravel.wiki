@@ -69,6 +69,44 @@ boot 메소드는 모든 서비스프로바이더의 register가 작업을 수�
 
 부트스트래핑 과정에 필요한 작업이 있다면 작성하여 사용 하면 됩니다.
 마지막으로 config/app.php에 서비스 프로바이더를 등록하여 사용하면 됩니다.
+
+### bindings 와 singletons 속성
+***
+서비스 프로바이더가 동일한 바인딩 여러개를 등록할때 일일이 등록하는 대신에 bindings 와 singletons 속성을 사용 할 수 있습니다.
+```php
+<?php
+
+namespace App\Providers;
+
+use App\Contracts\DowntimeNotifier;
+use App\Contracts\ServerProvider;
+use App\Services\DigitalOceanServerProvider;
+use App\Services\PingdomDowntimeNotifier;
+use App\Services\ServerToolsProvider;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * All of the container bindings that should be registered.
+     *
+     * @var array
+     */
+    public $bindings = [
+        ServerProvider::class => DigitalOceanServerProvider::class,
+    ];
+
+    /**
+     * All of the container singletons that should be registered.
+     *
+     * @var array
+     */
+    public $singletons = [
+        DowntimeNotifier::class => PingdomDowntimeNotifier::class,
+        ServerProvider::class => ServerToolsProvider::class,
+    ];
+}
+```
 ### 프로바이더 등록하기
 ***
 
@@ -137,3 +175,12 @@ class RiakServiceProvider extends ServiceProvider implements DeferrableProvider
     }
 }
 ```
+
+**`Register 메소드 = 이 곳에서는 서비스 컨테이너에 바인딩하는 코드만 작성해야한다.`**
+
+**`Boot 메소드 = 다른 모든 서비스 프로바이더들이 등록된 후 호출됨`**
+
+**`bindings 와 singletons 속성 = 서비스 프로바이더가 동일한 바인딩 여러개를 등록한다면 일일이 등록하는것 대신에 사용가능`**
+
+**`deferred 프로바이더 = 서비스 컨테이너에 등록을 지연시킵니다 애플리케이션 성능향상`**
+
